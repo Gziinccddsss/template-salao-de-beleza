@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Aurora Beleza | Salão de beleza</title>
+<meta name="description" content="Studio Aurora Beleza: corte, coloração, tratamentos capilares, unhas, sobrancelha e maquiagem com hora marcada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  TEMPLATE DE DEMONSTRAÇÃO
+  - Nome, serviços, preços, depoimentos e contatos são fictícios.
+  - Fotos: Unsplash (somente demonstração). Troque pelas fotos do cliente.
+    Para trocar: substitua o endereço em cada src="..." pelo arquivo do cliente, ex.: src="imagens/hero.jpg"
+  - Cores e fontes ficam nas variáveis em :root, logo abaixo.
+-->
+<style>
+:root{
+  --linho:#F8F1EA;      /* fundo claro */
+  --areia:#EBDCCC;      /* fundo de seções */
+  --argila:#D6A18A;     /* rosé argila, detalhes */
+  --terracota:#A9502F;  /* cor principal / botões */
+  --terracota-esc:#8A3F24;
+  --cacau:#3B2721;      /* texto */
+  --cacau-suave:#6E5249;
+  --branco:#FFFDFB;
+  --serif:"Young Serif", Georgia, serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --max:1200px;
+  --arco:999px 999px 18px 18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--cacau);background:var(--linho);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto;background:var(--areia);color:transparent}
+h2+p{margin-top:14px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,6vw,4.75rem)}
+h2{font-size:clamp(2rem,4vw,3rem)}
+h3{font-size:1.45rem}
+p{max-width:62ch}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.intro{max-width:620px;margin-bottom:48px}
+.intro p{color:var(--cacau-suave);margin-top:14px}
+:focus-visible{outline:3px solid var(--terracota);outline-offset:3px;border-radius:4px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem var(--sans);padding:15px 28px;border-radius:999px;text-decoration:none;border:1.5px solid var(--terracota);cursor:pointer;transition:background .2s,color .2s}
+.btn-cheio{background:var(--terracota);color:var(--branco)}
+.btn-cheio:hover{background:var(--terracota-esc);border-color:var(--terracota-esc)}
+.btn-linha{background:transparent;color:var(--terracota)}
+.btn-linha:hover{background:var(--terracota);color:var(--branco)}
+
+/* aviso */
+.aviso{background:var(--cacau);color:var(--linho);text-align:center;font-size:.92rem;padding:10px 16px}
+.aviso a{color:var(--argila);font-weight:600}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(248,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(59,39,33,.1)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--serif);font-size:1.6rem;text-decoration:none;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:.78rem;color:var(--cacau-suave);letter-spacing:.02em;margin-top:4px}
+.menu{display:flex;gap:32px;list-style:none;align-items:center}
+.menu a{text-decoration:none;font-weight:500}
+.menu a:not(.btn):hover{color:var(--terracota)}
+.menu .btn{padding:11px 22px}
+.abrir-menu{display:none;background:none;border:1.5px solid var(--cacau);border-radius:999px;padding:8px 16px;font:600 .95rem var(--sans);color:var(--cacau);cursor:pointer}
+
+/* hero */
+.hero{padding:56px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.hero p.sub{font-size:1.2rem;color:var(--cacau-suave);margin:24px 0 36px;max-width:44ch}
+.hero .acoes{display:flex;gap:14px;flex-wrap:wrap}
+.hero .nota{margin-top:28px;font-size:.95rem;color:var(--cacau-suave)}
+.hero .nota strong{color:var(--cacau)}
+.hero-foto{position:relative}
+.hero-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--arco)}
+.hero-foto .selo{position:absolute;left:-28px;bottom:48px;background:var(--branco);padding:18px 22px;border-radius:16px;box-shadow:0 18px 40px -18px rgba(59,39,33,.35);max-width:230px;font-size:.92rem;line-height:1.4}
+.hero-foto .selo strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem;color:var(--terracota)}
+@media (prefers-reduced-motion:no-preference){
+  .hero-texto>*{opacity:0;transform:translateY(14px);animation:entra .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-texto>*:nth-child(2){animation-delay:.12s}
+  .hero-texto>*:nth-child(3){animation-delay:.24s}
+  .hero-texto>*:nth-child(4){animation-delay:.36s}
+  .hero-foto img{clip-path:inset(100% 0 0 0 round 999px 999px 18px 18px);animation:arco 1.1s .15s cubic-bezier(.65,0,.35,1) forwards}
+}
+@keyframes entra{to{opacity:1;transform:none}}
+@keyframes arco{to{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}}
+
+/* faixa de confiança */
+.confianca{background:var(--areia);padding:28px 0}
+.confianca ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.confianca li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem}
+.confianca li strong{display:block}
+.confianca li span{color:var(--cacau-suave)}
+.confianca svg{flex:none;margin-top:3px}
+
+/* procura */
+.cards-procura{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.procura-card{text-decoration:none;display:block}
+.procura-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--arco);transition:transform .5s}
+.procura-card:hover img{transform:scale(1.02)}
+.procura-card h3{margin:22px 0 6px}
+.procura-card p{color:var(--cacau-suave)}
+.procura-card .preco{display:block;margin-top:10px;font-weight:600;color:var(--terracota)}
+
+/* ritual */
+.ritual{background:var(--cacau);color:var(--linho)}
+.ritual .intro p{color:#D9C6BB}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;list-style:none;counter-reset:passo}
+.passos li{counter-increment:passo}
+.passos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px}
+.passos h3{margin:22px 0 8px;display:flex;gap:12px;align-items:baseline}
+.passos h3::before{content:counter(passo);font-family:var(--sans);font-size:.9rem;font-weight:600;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--argila);color:var(--argila);display:inline-grid;place-items:center;flex:none;transform:translateY(-3px)}
+.passos p{color:#D9C6BB}
+.passos .tempo{display:block;margin-top:10px;color:var(--argila);font-weight:600;font-size:.95rem}
+.ritual .rodape-ritual{margin-top:48px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ritual .btn-cheio{background:var(--argila);border-color:var(--argila);color:var(--cacau)}
+.ritual .btn-cheio:hover{background:var(--linho);border-color:var(--linho)}
+
+/* preços */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.tab{font:600 .98rem var(--sans);padding:10px 20px;border-radius:999px;border:1.5px solid rgba(59,39,33,.25);background:transparent;color:var(--cacau);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--cacau);border-color:var(--cacau);color:var(--linho)}
+.lista-precos{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.lista-precos li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid rgba(59,39,33,.14)}
+.lista-precos .nome{font-weight:600}
+.lista-precos .desc{display:block;font-weight:400;color:var(--cacau-suave);font-size:.95rem}
+.lista-precos .valor{font-family:var(--serif);font-size:1.2rem;white-space:nowrap;color:var(--terracota)}
+.painel[hidden]{display:none}
+.obs-precos{margin-top:24px;font-size:.92rem;color:var(--cacau-suave)}
+
+/* pacote */
+.pacote{background:var(--areia)}
+.pacote .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.pacote img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--arco)}
+.pacote ul{list-style:none;margin:28px 0}
+.pacote ul li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid rgba(59,39,33,.12)}
+.pacote ul li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--terracota)}
+.pacote .valores{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.pacote .de{text-decoration:line-through;color:var(--cacau-suave)}
+.pacote .por{font-family:var(--serif);font-size:2.4rem;color:var(--terracota)}
+.pacote .economia{background:var(--branco);padding:6px 14px;border-radius:999px;font-weight:600;font-size:.9rem}
+
+/* depoimentos */
+.depoimentos .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.depo{background:var(--branco);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.estrelas{color:var(--terracota);letter-spacing:3px;font-size:1.05rem}
+.depo blockquote{font-family:var(--serif);font-size:1.18rem;line-height:1.45}
+.depo footer{margin-top:auto;font-size:.95rem;color:var(--cacau-suave)}
+.depo footer strong{color:var(--cacau);display:block}
+
+/* galeria */
+.galeria{padding-top:0}
+.galeria .grade{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+.galeria figure{position:relative;overflow:hidden;border-radius:16px}
+.galeria figure:nth-child(1){grid-row:span 2}
+.galeria figure:nth-child(4){grid-row:span 2}
+.galeria img{width:100%;height:100%;object-fit:cover}
+.galeria figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,253,251,.92);padding:6px 12px;border-radius:999px;font-size:.88rem;font-weight:500}
+.galeria .insta{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+
+/* contato */
+.contato{background:var(--branco)}
+.contato .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.contato dl{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;margin:32px 0}
+.contato dt{font-weight:600}
+.contato dd{color:var(--cacau-suave)}
+.mapa{background:var(--areia);border-radius:20px;min-height:360px;display:grid;place-items:center;text-align:center;padding:32px;color:var(--cacau-suave)}
+
+/* rodapé */
+.rodape{background:var(--cacau);color:#D9C6BB;padding:72px 0 32px}
+.rodape .grade{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
+.rodape h3{color:var(--linho);font-size:1.3rem;margin-bottom:14px}
+.rodape ul{list-style:none;display:grid;gap:8px}
+.rodape a{text-decoration:none}
+.rodape a:hover{color:var(--linho)}
+.news{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.news label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.news input{flex:1;min-width:200px;padding:14px 18px;border-radius:999px;border:1.5px solid #6E5249;background:transparent;color:var(--linho);font:inherit}
+.news input::placeholder{color:#B49E93}
+.news .btn{background:var(--argila);border-color:var(--argila);color:var(--cacau)}
+.news-msg{margin-top:10px;font-size:.92rem;min-height:1.4em;color:var(--argila)}
+.rodape .base{margin-top:56px;padding-top:24px;border-top:1px solid #57403A;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem}
+
+/* WhatsApp flutuante */
+.zap{position:fixed;right:20px;bottom:20px;z-index:30;background:#1F8A4C;color:#fff;border-radius:999px;padding:14px 20px;display:flex;gap:10px;align-items:center;font-weight:600;text-decoration:none;box-shadow:0 12px 28px -10px rgba(0,0,0,.4)}
+.zap:hover{background:#18723E}
+
+/* responsivo */
+@media (max-width:960px){
+  .hero .wrap,.pacote .wrap,.contato .wrap{grid-template-columns:1fr;gap:48px}
+  .hero-foto{max-width:460px}
+  .hero-foto .selo{left:16px}
+  .cards-procura,.passos,.depoimentos .grade{grid-template-columns:1fr 1fr}
+  .lista-precos{grid-template-columns:1fr}
+  .galeria .grade{grid-template-columns:repeat(2,1fr)}
+  .rodape .grade{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .abrir-menu{display:block}
+  .menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--linho);flex-direction:column;align-items:flex-start;gap:20px;padding:24px;border-bottom:1px solid rgba(59,39,33,.12)}
+  .menu.aberto{display:flex}
+}
+@media (max-width:640px){
+  section{padding:72px 0}
+  .confianca ul,.cards-procura,.passos,.depoimentos .grade,.rodape .grade{grid-template-columns:1fr}
+  .galeria .grade{grid-auto-rows:160px}
+  .zap span{display:none}
+  .zap{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="aviso">Dezembro: 15% de desconto em coloração às terças e quartas. <a href="#contato">Agende pelo WhatsApp</a></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#">Studio Aurora<small>Beleza</small></a>
+    <nav aria-label="Menu principal">
+      <button class="abrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="menu" id="menu">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#precos">Preços</a></li>
+        <li><a href="#depoimentos">Clientes</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a class="btn btn-cheio" href="#contato">Agendar horário</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-texto">
+      <h1>Cabelo bonito do jeito que você sempre quis.</h1>
+      <p class="sub">Corte, cor e tratamento pensados para o seu tipo de fio, com tempo para conversar antes de começar.</p>
+      <div class="acoes">
+        <a class="btn btn-cheio" href="#contato">Agendar horário</a>
+        <a class="btn btn-linha" href="#servicos">Ver serviços</a>
+      </div>
+      <p class="nota"><strong>4,9 de 5</strong> em mais de 380 avaliações no Google</p>
+    </div>
+    <div class="hero-foto">
+      <img src="https://images.unsplash.com/photo-1611590027211-b954fd027b51?auto=format&fit=crop&w=1000&q=75" alt="Mulher de cabelo longo e cacheado" width="800" height="1000">
+      <div class="selo"><strong>Especialistas em cachos</strong>Cortes a seco e finalização para todos os tipos de curvatura.</div>
+    </div>
+  </div>
+</section>
+
+<div class="confianca">
+  <div class="wrap">
+    <ul>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9502F" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Hora marcada de verdade</strong><span>Você chega e é atendida no horário.</span></div></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9502F" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/></svg><div><strong>Produtos veganos</strong><span>Linhas sem crueldade animal.</span></div></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9502F" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><strong>Pix ou cartão em até 3x</strong><span>Sem juros acima de R$ 200.</span></div></li>
+    </ul>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="intro">
+      <h2>O que você procura hoje?</h2>
+      <p>Escolha por onde começar. Na primeira visita, fazemos uma avaliação sem custo.</p>
+    </div>
+    <div class="cards-procura">
+      <a class="procura-card" href="#precos" data-aba="cabelo">
+        <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=800&q=75" alt="Cabeleireira cortando o cabelo de uma cliente" loading="lazy" width="600" height="800">
+        <h3>Cabelo</h3>
+        <p>Corte, coloração, mechas e tratamentos de reconstrução.</p>
+        <span class="preco">A partir de R$ 90</span>
+      </a>
+      <a class="procura-card" href="#precos" data-aba="unhas">
+        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=75" alt="Cliente fazendo as unhas no salão" loading="lazy" width="600" height="800">
+        <h3>Unhas</h3>
+        <p>Manicure, pedicure, esmaltação em gel e alongamento.</p>
+        <span class="preco">A partir de R$ 40</span>
+      </a>
+      <a class="procura-card" href="#precos" data-aba="rosto">
+        <img src="https://images.unsplash.com/photo-1773688189414-7637b9b138e1?auto=format&fit=crop&w=800&q=75" alt="Maquiadora aplicando blush no rosto de uma cliente" loading="lazy" width="600" height="800">
+        <h3>Sobrancelha e maquiagem</h3>
+        <p>Design de sobrancelha, henna, lash lifting e make para eventos.</p>
+        <span class="preco">A partir de R$ 55</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="ritual">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Ritual Aurora de hidratação</h2>
+      <p>Nosso tratamento mais pedido, em três etapas. Cerca de 1h30 no total.</p>
+    </div>
+    <ol class="passos">
+      <li>
+        <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=700&q=75" alt="Escovas, tesoura e pincel de tintura" loading="lazy" width="600" height="600">
+        <h3>Diagnóstico do fio</h3>
+        <p>Avaliamos porosidade, elasticidade e couro cabeludo para escolher a máscara certa.</p>
+        <span class="tempo">15 minutos</span>
+      </li>
+      <li>
+        <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=700&q=75" alt="Cabeleireira modelando o cabelo com babyliss" loading="lazy" width="600" height="600">
+        <h3>Tratamento com vapor</h3>
+        <p>Lavagem detox e máscara de nutrição com ozônio para a hidratação penetrar no fio.</p>
+        <span class="tempo">45 minutos</span>
+      </li>
+      <li>
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=75" alt="Cabeleireira finalizando o cabelo com secador e escova" loading="lazy" width="600" height="600">
+        <h3>Finalização</h3>
+        <p>Escova, babyliss ou fitagem de cachos, como você preferir sair do salão.</p>
+        <span class="tempo">30 minutos</span>
+      </li>
+    </ol>
+    <div class="rodape-ritual">
+      <a class="btn btn-cheio" href="#contato">Agendar o ritual por R$ 180</a>
+      <span>Cabelos longos: acréscimo de R$ 40.</span>
+    </div>
+  </div>
+</section>
+
+<section id="precos">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Serviços e preços</h2>
+      <p>Valores de referência. O preço final é confirmado na avaliação, conforme comprimento e volume.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Categorias de serviço">
+      <button class="tab" role="tab" id="tab-cabelo" aria-controls="painel-cabelo" aria-selected="true">Cabelo</button>
+      <button class="tab" role="tab" id="tab-unhas" aria-controls="painel-unhas" aria-selected="false" tabindex="-1">Unhas</button>
+      <button class="tab" role="tab" id="tab-rosto" aria-controls="painel-rosto" aria-selected="false" tabindex="-1">Sobrancelha e maquiagem</button>
+    </div>
+    <div class="painel" id="painel-cabelo" role="tabpanel" aria-labelledby="tab-cabelo">
+      <ul class="lista-precos">
+        <li><span class="nome">Corte feminino<span class="desc">Com lavagem e finalização</span></span><span class="valor">R$ 120</span></li>
+        <li><span class="nome">Corte de cachos a seco<span class="desc">Respeita a curvatura de cada mecha</span></span><span class="valor">R$ 150</span></li>
+        <li><span class="nome">Coloração raiz<span class="desc">Até 3 cm de crescimento</span></span><span class="valor">R$ 160</span></li>
+        <li><span class="nome">Mechas e luzes<span class="desc">Técnica definida na avaliação</span></span><span class="valor">R$ 380</span></li>
+        <li><span class="nome">Escova modelada</span><span class="valor">R$ 90</span></li>
+        <li><span class="nome">Reconstrução capilar<span class="desc">Para fios danificados por química</span></span><span class="valor">R$ 200</span></li>
+      </ul>
+    </div>
+    <div class="painel" id="painel-unhas" role="tabpanel" aria-labelledby="tab-unhas" hidden>
+      <ul class="lista-precos">
+        <li><span class="nome">Manicure</span><span class="valor">R$ 40</span></li>
+        <li><span class="nome">Pedicure</span><span class="valor">R$ 50</span></li>
+        <li><span class="nome">Mão e pé</span><span class="valor">R$ 80</span></li>
+        <li><span class="nome">Esmaltação em gel<span class="desc">Dura até 3 semanas</span></span><span class="valor">R$ 90</span></li>
+        <li><span class="nome">Alongamento em fibra<span class="desc">Aplicação completa</span></span><span class="valor">R$ 220</span></li>
+        <li><span class="nome">Manutenção do alongamento</span><span class="valor">R$ 140</span></li>
+      </ul>
+    </div>
+    <div class="painel" id="painel-rosto" role="tabpanel" aria-labelledby="tab-rosto" hidden>
+      <ul class="lista-precos">
+        <li><span class="nome">Design de sobrancelha</span><span class="valor">R$ 55</span></li>
+        <li><span class="nome">Design com henna</span><span class="valor">R$ 75</span></li>
+        <li><span class="nome">Lash lifting<span class="desc">Efeito por até 6 semanas</span></span><span class="valor">R$ 150</span></li>
+        <li><span class="nome">Maquiagem social</span><span class="valor">R$ 180</span></li>
+        <li><span class="nome">Maquiagem de noiva<span class="desc">Com teste prévio</span></span><span class="valor">R$ 450</span></li>
+        <li><span class="nome">Penteado para eventos</span><span class="valor">R$ 200</span></li>
+      </ul>
+    </div>
+    <p class="obs-precos">Atendimento de terça a sábado. Cancelamentos com até 24h de antecedência.</p>
+  </div>
+</section>
+
+<section class="pacote">
+  <div class="wrap">
+    <img src="https://images.unsplash.com/photo-1709477542149-f4e0e21d590b?auto=format&fit=crop&w=900&q=75" alt="Mulher recebendo maquiagem com pincel" loading="lazy" width="720" height="900">
+    <div>
+      <h2>Pacote Dia de Noiva</h2>
+      <p>Uma manhã inteira no salão para você e uma acompanhante, com tudo resolvido no mesmo lugar.</p>
+      <ul>
+        <li>Teste de maquiagem e penteado uma semana antes</li>
+        <li>Maquiagem e penteado no dia</li>
+        <li>Manicure e pedicure em gel</li>
+        <li>Design de sobrancelha com henna</li>
+        <li>Café da manhã para duas pessoas</li>
+      </ul>
+      <div class="valores">
+        <span class="de">R$ 1.240</span>
+        <span class="por">R$ 990</span>
+        <span class="economia">Você economiza R$ 250</span>
+      </div>
+      <a class="btn btn-cheio" href="#contato">Reservar a data</a>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos" id="depoimentos">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Quem já passou por aqui</h2>
+    </div>
+    <div class="grade">
+      <figure class="depo">
+        <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>Foi a primeira vez que cortaram meus cachos sem medo. Saí com o volume que eu queria e sem nenhum fio sobrando.</blockquote>
+        <footer><strong>Juliana M.</strong>Corte de cachos a seco</footer>
+      </figure>
+      <figure class="depo">
+        <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>O gel durou quase um mês intacto. O ambiente é calmo e sempre me atendem no horário marcado.</blockquote>
+        <footer><strong>Patrícia L.</strong>Esmaltação em gel</footer>
+      </figure>
+      <figure class="depo">
+        <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>Fiz o pacote de noiva e foi a parte mais tranquila do casamento. A maquiagem aguentou a festa toda.</blockquote>
+        <footer><strong>Renata S.</strong>Pacote Dia de Noiva</footer>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="galeria">
+  <div class="wrap">
+    <div class="insta">
+      <div>
+        <h2>No salão</h2>
+        <p>Resultados reais e bastidores no nosso Instagram.</p>
+      </div>
+      <a class="btn btn-linha" href="#" aria-label="Instagram do Studio Aurora Beleza">Seguir @studioaurorabeleza</a>
+    </div>
+    <div class="grade">
+      <figure><img src="https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&w=700&q=75" alt="Interior do salão com cadeiras e espelhos" loading="lazy"><figcaption>Nosso espaço</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?auto=format&fit=crop&w=600&q=75" alt="Mão com unhas rosa claro" loading="lazy"><figcaption>Gel nude</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1594465919760-441fe5908ab0?auto=format&fit=crop&w=600&q=75" alt="Mulher com batom vermelho e brincos dourados" loading="lazy"><figcaption>Make social</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1774660810725-fb04e002003d?auto=format&fit=crop&w=700&q=75" alt="Cabeleireira fazendo penteado preso em uma cliente" loading="lazy"><figcaption>Penteado</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1595218841793-d38b949402d2?auto=format&fit=crop&w=600&q=75" alt="Mulher loira sorrindo" loading="lazy"><figcaption>Luzes</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1616104130421-6eccff73df1d?auto=format&fit=crop&w=600&q=75" alt="Mulher de cabelo cacheado" loading="lazy"><figcaption>Cachos</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Agende seu horário</h2>
+      <p>Respondemos pelo WhatsApp em poucos minutos, de terça a sábado.</p>
+      <dl>
+        <dt>Endereço</dt><dd>Rua das Acácias, 245, Jardim Primavera, São Paulo, SP</dd>
+        <dt>Horário</dt><dd>Terça a sexta, 9h às 20h<br>Sábado, 8h às 18h</dd>
+        <dt>Telefone</dt><dd>(11) 90000-0000</dd>
+        <dt>E-mail</dt><dd>contato@studioaurora.com.br</dd>
+      </dl>
+      <a class="btn btn-cheio" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+    </div>
+    <div class="mapa">Espaço para o mapa do Google<br>(inserir o endereço do cliente)</div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <h3>Receba novidades e horários livres</h3>
+        <p>Um e-mail por mês, com promoções e vagas de última hora.</p>
+        <form class="news" novalidate>
+          <label for="email">Seu e-mail</label>
+          <input id="email" type="email" placeholder="seu@email.com" required>
+          <button class="btn" type="submit">Cadastrar</button>
+        </form>
+        <p class="news-msg" role="status"></p>
+      </div>
+      <div>
+        <h3>Serviços</h3>
+        <ul>
+          <li><a href="#precos">Cabelo</a></li>
+          <li><a href="#precos">Unhas</a></li>
+          <li><a href="#precos">Sobrancelha e maquiagem</a></li>
+          <li><a href="#servicos">Ritual de hidratação</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Studio Aurora</h3>
+        <ul>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#depoimentos">Clientes</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Política de privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 Studio Aurora Beleza. CNPJ 00.000.000/0001-00</span>
+      <span>Rua das Acácias, 245, São Paulo, SP</span>
+    </div>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+  <span>Agendar</span>
+</a>
+
+<script>
+// menu mobile
+const botaoMenu=document.querySelector('.abrir-menu'),menu=document.getElementById('menu');
+botaoMenu.addEventListener('click',()=>{const aberto=menu.classList.toggle('aberto');botaoMenu.setAttribute('aria-expanded',aberto);botaoMenu.textContent=aberto?'Fechar':'Menu';});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('aberto');botaoMenu.setAttribute('aria-expanded','false');botaoMenu.textContent='Menu';}));
+
+// abas de preços
+const abas=[...document.querySelectorAll('.tab')];
+function abrirAba(id){abas.forEach(t=>{const ativo=t.id==='tab-'+id;t.setAttribute('aria-selected',ativo);t.tabIndex=ativo?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!ativo;});}
+abas.forEach((t,i)=>{t.addEventListener('click',()=>abrirAba(t.id.replace('tab-','')));
+  t.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=abas[(i+(e.key==='ArrowRight'?1:-1)+abas.length)%abas.length];n.focus();n.click();});});
+document.querySelectorAll('[data-aba]').forEach(c=>c.addEventListener('click',()=>abrirAba(c.dataset.aba)));
+
+// newsletter (demonstração)
+document.querySelector('.news').addEventListener('submit',e=>{e.preventDefault();const campo=document.getElementById('email'),msg=document.querySelector('.news-msg');
+  if(!campo.value||!campo.checkValidity()){msg.textContent='Digite um e-mail válido, como nome@email.com.';campo.focus();return;}
+  msg.textContent='Cadastro feito. Você vai receber nosso próximo e-mail.';campo.value='';});
+</script>
+</body>
+</html>
